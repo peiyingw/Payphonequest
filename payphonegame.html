@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公用電話冒險島｜尋找通訊寶藏</title>
+<style>
+:root{--bg:#19183f;--panel:#242354;--panel2:#302f63;--ink:#f7f5ff;--muted:#b9b8d8;--yellow:#ffdc2e;--red:#ed2525;--red2:#ff6868;--green:#7ff0b2;--line:#555482;--shadow:#09091d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background-image:radial-gradient(#555578 2px,transparent 2.5px);background-size:48px 48px}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{max-width:1050px;margin:auto;padding:22px 18px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:900;letter-spacing:.08em;color:var(--yellow)}.chip{border:2px solid var(--line);background:#10102b;padding:7px 12px;font-size:.82rem;color:var(--muted)}
+.hero{border:4px solid #080819;background:linear-gradient(180deg,#242351,#171735);box-shadow:8px 8px 0 var(--shadow);padding:clamp(20px,4vw,42px);text-align:center;position:relative;overflow:hidden}.eyebrow{color:var(--green);font-size:.8rem;letter-spacing:.18em;font-weight:800}.hero h1{font-size:clamp(2rem,6vw,4.3rem);line-height:1.12;margin:12px 0 8px;text-shadow:4px 4px #080819}.hero h1 span{color:var(--yellow)}.subtitle{color:var(--muted);margin:0 auto 18px;max-width:620px}.clock{display:inline-block;border:3px solid #09091b;background:#09091b;color:var(--yellow);padding:10px 18px;font-weight:900;letter-spacing:.06em;margin:8px 0 20px}.hero-art{font-size:clamp(4rem,10vw,7rem);line-height:1.2;filter:drop-shadow(5px 5px 0 #080819);margin:8px 0 18px}.pixel-btn{border:4px solid #ff8585;background:var(--red);color:white;font-weight:900;font-size:1.3rem;padding:16px 26px;box-shadow:0 8px 0 #8d1111,6px 8px 0 #080819;text-shadow:2px 2px #8d1111;transition:.12s;min-width:230px}.pixel-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.pixel-btn:active{transform:translateY(5px);box-shadow:0 3px 0 #8d1111,4px 3px 0 #080819}.note{font-size:.82rem;color:var(--muted);margin-top:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat,.panel{background:var(--panel);border:3px solid #09091b;box-shadow:4px 4px 0 var(--shadow);padding:17px}.stat strong{display:block;color:var(--yellow);font-size:1.7rem}.stat span{color:var(--muted);font-size:.85rem}.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:32px 0 14px}.section-title h2{margin:0;font-size:1.45rem}.section-title small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.quest{background:var(--panel);border:3px solid var(--line);padding:18px;min-height:185px;display:flex;flex-direction:column}.quest .icon{font-size:2.5rem}.quest h3{margin:8px 0}.quest p{color:var(--muted);font-size:.9rem;margin:0 0 14px}.quest button,.secondary{margin-top:auto;background:var(--panel2);color:white;border:2px solid #7776a8;padding:10px;font-weight:800}.quest button:disabled{opacity:.45;cursor:not-allowed}.progress-wrap{background:#0c0c25;border:2px solid var(--line);height:16px;margin:10px 0 4px}.progress{height:100%;width:0;background:var(--yellow);transition:width .3s}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel h3{margin-top:0}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.map-cell{background:#171735;border:2px dashed #686795;min-height:85px;padding:10px;text-align:center;color:var(--muted);font-size:.82rem}.map-cell b{display:block;font-size:1.5rem;color:var(--yellow)}.map-cell.found{border-style:solid;border-color:var(--green);color:var(--green)}.treasure{background:linear-gradient(135deg,#493a17,#2b2550);border:3px solid #e9bb35;text-align:center;padding:22px}.treasure .chest{font-size:3.5rem}.treasure h3{color:var(--yellow)}.treasure p{color:#e8dcb7}.badge-list{display:flex;flex-wrap:wrap;gap:8px}.badge{background:#11112d;border:2px solid var(--line);padding:8px 10px;font-size:.85rem}.badge.unlocked{border-color:var(--yellow);color:var(--yellow)}.footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:35px}.modal{position:fixed;inset:0;background:#070717dd;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.open{display:flex}.modalbox{max-width:460px;width:100%;background:var(--panel);border:4px solid var(--yellow);box-shadow:8px 8px #080819;padding:24px;text-align:center}.modalbox h2{margin-top:0}.modalbox input{width:100%;padding:12px;background:#10102b;color:white;border:2px solid var(--line);margin:8px 0 14px}.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.secondary{padding:12px 18px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10102b;border:2px solid var(--yellow);padding:12px 18px;display:none;z-index:10;text-align:center}.toast.show{display:block}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.topbar{align-items:flex-start}.map{grid-template-columns:repeat(3,1fr)}.hero{padding:22px 14px}.clock{font-size:.9rem}.pixel-btn{width:100%;min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><div class="brand">☎ PHONE QUEST</div><div class="chip">活動限定・冒險開始</div></div>
+  <section class="hero">
+    <div class="eyebrow">8-BIT CITY EXPLORER</div>
+    <h1>公用電話<span>冒險島</span></h1>
+    <p class="subtitle">尋找城市中的通訊寶藏！探索公用電話、完成任務、收集徽章，還有機會發現隱藏版大獎。</p>
+    <div class="clock" id="clock">載入時間中…</div>
+    <div class="hero-art" aria-label="像素冒險角色">🧑‍🚀　☎️　🗺️</div>
+    <button class="pixel-btn" id="checkin">▶ 開始打卡探索</button>
+    <div class="note">原型版互動：進度儲存在此瀏覽器。正式抽獎需由伺服器驗證。</div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><strong id="level">LV. 1</strong><span>冒險者等級</span></div>
+    <div class="stat"><strong id="exp">0 EXP</strong><span>探索經驗值</span></div>
+    <div class="stat"><strong id="sites">0 / 3</strong><span>探索據點</span></div>
+    <div class="stat"><strong id="tickets">0</strong><span>抽獎券（原型）</span></div>
+  </div>
+
+  <div class="section-title"><h2>🧭 冒險任務</h2><small>完成任務，累積探索經驗</small></div>
+  <div class="grid">
+    <article class="quest"><div class="icon">📍</div><h3>初次探索</h3><p>按下首頁打卡，踏出冒險第一步。</p><button id="questStart">領取任務 +10 EXP</button></article>
+    <article class="quest"><div class="icon">🧠</div><h3>通訊知識試煉</h3><p>回答公用電話相關知識，證明你是通訊達人。</p><button id="quizBtn">開始知識問答</button></article>
+    <article class="quest"><div class="icon">🗺️</div><h3>據點巡禮</h3><p>探索不同電話據點，收集站點徽章。</p><button id="siteBtn">探索下一據點</button></article>
+  </div>
+
+  <div class="section-title"><h2>🗺️ 城市探索地圖</h2><small>每個據點都是一段新發現</small></div>
+  <div class="two">
+    <div class="panel"><h3>電話據點</h3><div class="map" id="map">
+      <div class="map-cell" data-site="0"><b>☎</b>北城站</div><div class="map-cell" data-site="1"><b>☎</b>中央站</div><div class="map-cell" data-site="2"><b>☎</b>南城站</div>
+    </div><p class="note">正式版可在各電話亭放置專屬 QR Code，掃描後驗證站點。</p></div>
+    <div class="treasure"><div class="chest">🎁</div><h3>傳說中的隱藏寶箱</h3><p>部分公用電話藏有特別大獎！仔細探索，看看誰能發現幸運寶藏。</p><div class="badge-list" style="justify-content:center"><span class="badge">??? 隱藏站點</span><span class="badge">限定獎勵</span></div></div>
+  </div>
+
+  <div class="section-title"><h2>🏅 冒險徽章</h2><small>你的探索成就</small></div>
+  <div class="panel"><div class="badge-list" id="badges"><span class="badge" id="b-first">🔒 初次出發</span><span class="badge" id="b-quiz">🔒 通訊達人</span><span class="badge" id="b-map">🔒 城市探索者</span><span class="badge" id="b-treasure">🔒 幸運尋寶家</span></div><div class="progress-wrap"><div class="progress" id="progress"></div></div><small id="progressText" style="color:var(--muted)">徽章進度 0 / 4</small></div>
+
+  <div class="section-title"><h2>📖 公用電話小知識</h2><small>每次探索都多認識一點</small></div>
+  <div class="panel"><h3>手機之外，多一份通訊選擇</h3><p style="color:var(--muted);line-height:1.8;margin-bottom:0">公用電話可提供一般通話服務；遇到緊急情況時，可依所在地與設備規定撥打緊急專線。部分機型也支援多元付費方式。公用電話在災害或手機無法使用時，可能成為重要備援管道，但實際可用性仍視供電、線路及設備狀況而定。</p></div>
+  <div class="footer">PHONE QUEST · 公用電話尋寶趣<br>cc @ wpy</div>
+</div>
+
+<div class="modal" id="modal"><div class="modalbox"><h2 id="modalTitle">冒險者登入</h2><div id="modalBody"></div><div class="modal-actions"><button class="pixel-btn" id="modalPrimary">確認</button><button class="secondary" id="modalClose">返回</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='phoneQuestDemoV1';
+let state={name:'冒險者',exp:0,tickets:0,sites:[],first:false,quiz:false,treasure:false};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved)state={...state,...saved}}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function modal(title,body,action,close='取消'){ $('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalPrimary').textContent=action;$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+$('modalClose').onclick=closeModal;
+function addExp(n){state.exp+=n;save()}
+function render(){
+ $('level').textContent='LV. '+(1+Math.floor(state.exp/50));$('exp').textContent=state.exp+' EXP';$('sites').textContent=state.sites.length+' / 3';$('tickets').textContent=state.tickets;
+ document.querySelectorAll('[data-site]').forEach(el=>{let i=+el.dataset.site;el.classList.toggle('found',state.sites.includes(i));el.innerHTML=state.sites.includes(i)?'<b>✓</b>'+['北城站','中央站','南城站'][i]+'<br>已探索':'<b>☎</b>'+['北城站','中央站','南城站'][i]});
+ $('questStart').disabled=state.first;$('questStart').textContent=state.first?'任務已完成 ✓':'領取任務 +10 EXP';
+ $('b-first').className='badge '+(state.first?'unlocked':'');$('b-first').textContent=state.first?'🏅 初次出發':'🔒 初次出發';
+ $('b-quiz').className='badge '+(state.quiz?'unlocked':'');$('b-quiz').textContent=state.quiz?'🏅 通訊達人':'🔒 通訊達人';
+ $('b-map').className='badge '+(state.sites.length===3?'unlocked':'');$('b-map').textContent=state.sites.length===3?'🏅 城市探索者':'🔒 城市探索者';
+ $('b-treasure').className='badge '+(state.treasure?'unlocked':'');$('b-treasure').textContent=state.treasure?'🏅 幸運尋寶家':'🔒 幸運尋寶家';
+ let count=+state.first+ +state.quiz+ +(state.sites.length===3)+ +state.treasure;$('progress').style.width=(count/4*100)+'%';$('progressText').textContent='徽章進度 '+count+' / 4';
+ $('siteBtn').textContent=state.sites.length===3?'據點已全數探索 ✓':'探索下一據點';
+}
+$('checkin').onclick=()=>modal('開始你的冒險',`<p>輸入冒險者暱稱，建立本次探索紀錄。</p><input id="playerName" maxlength="16" placeholder="輸入暱稱" value="${state.name.replace(/"/g,'&quot;')}">`,'進入冒險');
+$('modalPrimary').onclick=()=>{
+ if($('modalTitle').textContent==='開始你的冒險'){let v=$('playerName').value.trim();if(v)state.name=v;if(!state.first){state.first=true;state.exp+=10;state.tickets+=1}save();closeModal();toast('歡迎 '+state.name+'！取得 10 EXP 與 1 張原型抽獎券');}
+ else if($('modalTitle').textContent==='知識試煉'){let chosen=document.querySelector('input[name="quiz"]:checked');if(!chosen){toast('請先選擇答案');return}if(chosen.value==='b'){state.quiz=true;state.exp+=20;state.tickets+=1;save();closeModal();toast('答對了！+20 EXP、獲得 1 張原型抽獎券')}else{closeModal();toast('再想想看！公用電話的緊急通話服務值得認識')} }
+ else if($('modalTitle').textContent==='探索據點'){let idx=state.sites.length;if(idx>=3){closeModal();toast('所有示範據點都探索完成！');return}state.sites.push(idx);state.exp+=15;if(idx===2){state.treasure=true;state.tickets+=1}save();closeModal();toast(idx===2?'找到示範隱藏寶箱！+15 EXP、抽獎券 +1':'據點解鎖！+15 EXP');}
+};
+$('questStart').onclick=()=>{if(state.first)return;state.first=true;state.exp+=10;state.tickets+=1;save();toast('初次出發完成！+10 EXP、抽獎券 +1')};
+$('quizBtn').onclick=()=>{if(state.quiz){toast('已取得通訊達人徽章');return}modal('知識試煉',`<p>手機沒電時，公用電話可能提供哪一種幫助？</p><label style="display:block;text-align:left;margin:10px"><input type="radio" name="quiz" value="a"> A. 替手機充電一定可行</label><label style="display:block;text-align:left;margin:10px"><input type="radio" name="quiz" value="b"> B. 提供另一種對外通訊選擇</label><label style="display:block;text-align:left;margin:10px"><input type="radio" name="quiz" value="c"> C. 保證任何災害時都能通話</label>`,'提交答案')};
+$('siteBtn').onclick=()=>{if(state.sites.length>=3){toast('三個示範據點已探索完畢');return}let names=['北城站','中央站','南城站'];modal('探索據點',`<p>即將探索：<strong style="color:var(--yellow)">${names[state.sites.length]}</strong></p><p>此為互動原型的模擬站點。正式活動請以 QR Code 或後端驗證真實位置。</p>`,'確認探索')};
+function tick(){let d=new Date();$('clock').textContent=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+d.toLocaleTimeString('zh-TW',{hour12:false})}
+tick();setInterval(tick,1000);render();
+</script>
+</body></html>
